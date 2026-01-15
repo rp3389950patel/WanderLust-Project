@@ -1,0 +1,122 @@
+<% layout("/layouts/boilerplate") %>
+
+
+    <style>
+        #ros {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            align-items: center;
+
+        }
+
+        .kan {
+            text-align: center;
+            margin-right: 1rem;
+            margin-top: 2rem;
+            opacity: 0.7;
+        }
+
+        .kan:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        .kan p {
+            font-size: 0.9rem;
+        }
+
+        .tax-info {
+            display: none;
+        }
+
+        .text {
+            border: 1px solid black;
+            border-radius: 1rem;
+            height: 3.25rem;
+            padding: 1rem;
+            margin-left: 9rem;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+    <div id="ros">
+        <div class="kan">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p> Rooms</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-city"></i></div>
+            <p> Iconic cities</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-users-viewfinder"></i></i></div>
+            <p> Amazing views</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-igloo"></i></div>
+            <p>Domes</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p> Amazing pools</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-umbrella-beach"></i></div>
+            <p> Beach</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-arrows-to-circle"></i></div>
+            <p> Conies</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-campground"></i></div>
+            <p>Camping</p>
+        </div>
+        <div class="kan">
+            <div><i class="fa-solid fa-tractor"></i></div>
+            <p> Forms</p>
+        </div>
+        <div class="text">
+            <div class="form-check-reverse form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                <label class="form-check-label" for="switchCheckDefault">Display total after Taxes </label>
+            </div>
+        </div>
+    </div>
+    <div class="row row-cols-lg-4 row-cols-md-4 row-cols--sm-1-mt-3">
+        <% for(let listing of allListings) { %>
+            <a href="/listings/<%= listing._id %>" class="listing-link">
+                <div class="card col listing-card" style="width: 16rem;">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 16rem;">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b>
+                                <%= listing.title %>
+                            </b><br>
+                            &#8377; <%= listing.price .toLocaleString("en-IN")%>/night
+                                <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+                        </p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+    </div>
+    <script>
+        let taxSwitch = document.getElementById("switchCheckDefault");
+        taxSwitch.addEventListener("click", () => {
+            let taxInfo = document.getElementsByClassName("tax-info");
+            for (info of taxInfo) {
+                if (info.style.display != "inline") {
+                    info.style.display = "inline";
+
+                } else {
+                    info.style.display = "none";
+                }
+
+
+            }
+
+        });
+    </script>
