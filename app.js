@@ -10,17 +10,18 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
-const MongoStore = require('connect-mongo');
+const MongoStore = require('connect-mongo').default;
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
-const User = require("./models/user.js")
+const User = require("./models/user.js");
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
 const user = require("./routes/user.js");
 
-
+// const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 const dbUrl = process.env.ATLASDB_URL;
+console.log("ATLASDB URL", dbUrl);
 
 main().then(() => {
     console.log("connected to DB");
@@ -38,8 +39,6 @@ app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
-
-
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
@@ -47,9 +46,9 @@ const store = MongoStore.create({
     },
     touchAfter: 24 * 3600,
 });
-
-
-
+store.on("error", (err) => {
+    console.log("MongoStore ERROR", err);
+})
 
 const sessionOption = {
     store,
